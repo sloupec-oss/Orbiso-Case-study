@@ -1,0 +1,157 @@
+/**
+ * Orbiso Design Tokens (library-agnostic)
+ * WCAG 2.2 AA compliant
+ */
+
+:root {
+  /* Colors - Primary & Secondary */
+  --color-primary: #4f46e5;
+  --color-primary-hover: #4338ca;
+  --color-secondary: #0ea5e9;
+
+  /* Surface & Background */
+  --color-surface: #ffffff;
+  --color-bg: #f9fafb;
+  --color-bg-muted: #f3f4f6;
+
+  /* Text */
+  --color-text: #111827;
+  --color-text-muted: #6b7280;
+  --color-text-inverse: #ffffff;
+
+  /* Semantic colors */
+  --color-success: #0E7A43;         /* tmavší zelená - sjednoceno s timeline */
+  --color-success-light: #d1fae5;
+  --color-warning: #f59e0b;
+  --color-warning-light: #fef3c7;
+  --color-danger: #ef4444;
+  --color-danger-light: #fee2e2;
+  --color-info: #3b82f6;
+  --color-info-light: #dbeafe;
+
+  /* Timeline states - ZELENÉ ODSTÍNY (podle spec §3.5) */
+  --tl-done: #0E7A43;           /* HOTOVO – tmavě zelená */
+  --tl-inprogress: #2AA6A6;     /* PROBÍHÁ – modrozelená (světlejší) */
+  --tl-planned: #EAF7F0;        /* PLÁNOVÁNO – velmi světlá bílozelená */
+
+  /* Timeline contrast text */
+  --tl-text-on-dark: #FFFFFF;   /* text na done/inprogress */
+  --tl-text-on-light: #0A2917;  /* text na planned */
+
+  /* Badge/Status colors (unified) */
+  --badge-planned-bg: #EAF7F0;      /* světle zelená */
+  --badge-planned-text: #0A2917;    /* tmavý text */
+  --badge-inprogress-bg: #2AA6A6;   /* modrozelená */
+  --badge-inprogress-text: #FFFFFF; /* bílý text */
+  --badge-done-bg: #0E7A43;         /* stepper zelená */
+  --badge-done-text: #FFFFFF;       /* bílý text */
+
+  /* Checkbox states (podle spec §3.4) */
+  --check-done-bg: #0E7A43;     /* plná zelená pro checked */
+  --check-icon: #FFFFFF;        /* bílá ikonka uvnitř */
+  --check-border: #B7C4BA;      /* okraj pro unchecked */
+
+  /* Progress bar (obdélníkový progress) */
+  --progress-track: #F3F6F5;    /* světlé pozadí */
+  --progress-height: 28px;
+  --progress-text-dark: #0A2917; /* text na světlém pozadí při nízkém % */
+  --state-done-bg: #0E7A43;     /* zelená pro 100% (stejná jako stepper) */
+
+  /* Legacy timeline states (keep for compatibility) */
+  --color-timeline-empty: #e5e7eb;
+  --color-timeline-planned: var(--tl-planned);
+  --color-timeline-in-progress: var(--tl-inprogress);
+  --color-timeline-done: var(--tl-done);
+  --color-timeline-late: #f87171;
+  --color-timeline-blocked: #ef4444;
+
+  /* Borders */
+  --color-border: #e5e7eb;
+  --color-border-focus: #d1d5db;
+
+  /* Focus ring */
+  --ring: #4f46e5;
+
+  /* Spacing (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+
+  /* Border radius */
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Elevation (shadows) */
+  --elev-1: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --elev-2: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --elev-3: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+  /* Typography */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Monaco, Consolas, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+
+  /* Transitions */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Dark mode (optional future enhancement) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-surface: #1f2937;
+    --color-bg: #111827;
+    --color-bg-muted: #1f2937;
+    --color-text: #f9fafb;
+    --color-text-muted: #9ca3af;
+    --color-border: #374151;
+  }
+}
+
+/* Base reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Focus visible (A11y) */
+*:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
